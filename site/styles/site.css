@@ -157,6 +157,8 @@ body.quarto-dark .cell-output-display img { background: #fff; border-radius: 4px
 
 /* ---------- home ---------- */
 .hero-lead { font-size: 1.15rem; color: var(--t-ink-mid); max-width: 46rem; }
+.home-parent { font-size: .95rem; color: var(--t-ink-mid); margin-top: -.25rem; }
+.home-parent a { font-weight: 600; }
 .course-meta { color: var(--t-ink-light); font-size: .95rem; }
 
 /* ---------- small screens: nothing may push the page wider than the viewport ---------- */

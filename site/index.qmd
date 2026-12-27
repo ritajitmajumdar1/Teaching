@@ -10,6 +10,11 @@ mitigation on IBM Quantum hardware. Everyone is welcome to use them for self-stu
 teaching, with credit.
 :::
 
+::: {.home-parent}
+Part of [Ritajit Majumdar's website](https://ritajitmajumdar1.github.io): research,
+publications, talks and mentorship are there.
+:::
+
 ## Start here
 
 New to the subject? Follow these steps in order.

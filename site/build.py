@@ -420,7 +420,7 @@ def build_materials(cat) -> None:
 
 
 def build_courses(cat) -> None:
-    parts = ["---\ntitle: Courses & workshops\ndescription: Where these materials were taught, and what was used in each.\ntoc: true\n---\n"]
+    parts = ["---\ntitle: Courses & workshops\ndescription: My teaching positions, courses and workshops, and the materials used in each.\ntoc: true\n---\n"]
     for ev in cat["events"]:
         used = [i for i in cat["items"] if ev["id"] in i.get("events", [])]
         meta = " · ".join(str(x) for x in [ev.get("where"), ev.get("when")] if x)
