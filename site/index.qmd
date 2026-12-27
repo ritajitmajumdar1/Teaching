@@ -33,3 +33,26 @@ New to the subject? Follow these steps in order.
   See [Set up](setup.qmd) for what the badges mean and an environment for each.
 - **The [Courses & workshops](courses.qmd) page** lists where each item was used, including the
   [CSI6727 course at Yonsei University](https://ritajitmajumdar1.github.io/csi6727-applied-qc/).
+
+## About the author
+
+```{=html}
+<div class="author-card">
+  <img class="author-photo" src="assets/img/profile.jpg" alt="Ritajit Majumdar">
+  <div class="author-text">
+    <div class="author-name">Ritajit Majumdar</div>
+    <div class="author-role">Research Scientist, Quantum Algorithm Engineering Team, IBM Quantum</div>
+    <p>At IBM Quantum, I work on making quantum computation practical at utility scale, collaborating
+    with academia across algorithms, error mitigation and quantum-classical workflows. I have taught
+    quantum computing at Yonsei University, through NPTEL with IIT Madras, in the AICTE-DST lecture
+    series across 10+ institutions, and at the S N Bose National Centre for Basic Sciences.</p>
+    <div class="author-links">
+      <a href="https://ritajitmajumdar1.github.io">Personal website</a>
+      <a href="https://scholar.google.com/citations?user=ikohpY4AAAAJ&amp;hl=en">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/ritajit-majumdar-59683442/">LinkedIn</a>
+      <a href="https://github.com/ritajitmajumdar1">GitHub</a>
+    </div>
+    <div class="author-email">majumdar.ritajit [at] gmail.com</div>
+  </div>
+</div>
+```

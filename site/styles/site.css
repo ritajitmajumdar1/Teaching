@@ -180,3 +180,23 @@ main.content mjx-container:not([display="true"]) { display: inline-block; max-wi
   .nav-footer-left { flex: 1 0 auto; white-space: nowrap; }
   .nav-footer-center { flex: 0 1 0; }
 }
+
+/* ---------- home: about the author ---------- */
+.author-card {
+  display: flex; gap: 1.5rem; align-items: flex-start;
+  margin: .75rem 0 1rem; padding: 1.25rem 1.4rem;
+  border: 1px solid var(--t-rule); border-radius: 10px; background: var(--t-card-alt);
+}
+.author-photo {
+  flex-shrink: 0; width: 112px; height: 112px; border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--t-card); box-shadow: 0 4px 14px rgba(26, 82, 118, .18);
+}
+.author-name { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 1.15rem; }
+.author-role { font-size: .92rem; color: var(--t-accent); margin-bottom: .5rem; }
+.author-text p { font-size: .95rem; color: var(--t-ink-mid); margin-bottom: .6rem; }
+.author-links { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .92rem; font-weight: 600; }
+.author-email { margin-top: .35rem; font-size: .88rem; color: var(--t-ink-light); }
+@media (max-width: 576px) {
+  .author-card { flex-direction: column; align-items: center; text-align: center; padding: 1.1rem; }
+  .author-links { justify-content: center; }
+}
