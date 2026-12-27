@@ -96,10 +96,17 @@ events:
     title: AICTE-DST Quantum Technology video lecture series and FDPs
     where: MNIT Jaipur, IIT Kanpur, IIT Guwahati, IIT Roorkee and others
     when: 2025 – present
+  - id: challenge-2026
+    title: Summer 2026 coding challenge
+    when: 2026
   - id: snbose-2025
     title: Quantum Computing and Its Applications
     where: S N Bose National Centre for Basic Sciences, Kolkata
     when: January – May 2025 (full semester)
+  - id: calcutta-2025
+    title: Probability Theory and Stochastic Process (visiting faculty)
+    where: Department of Computer Science and Engineering, University of Calcutta
+    when: January – December 2025 (two semesters)
   - id: ieee-cas
     title: "Qiskit 102: Running and Optimizing on IBM Quantum Systems"
     where: IEEE CAS session
@@ -117,9 +124,14 @@ events:
     when: 2022
     link: https://www.youtube.com/watch?v=Ggpwu-rKZHU&list=PLAT2PCDU24NcdZYsUPxQ-WJZxqzbHVxHD
     link_text: Tutorial videos
-  - id: challenge-2026
-    title: Summer 2026 coding challenge
-    when: 2026
+  - id: bppimt-visiting
+    title: Visiting faculty (multiple courses)
+    where: B. P. Poddar Institute of Management and Technology (West Bengal University of Technology)
+    when: July 2017 – December 2022
+  - id: bppimt-asst
+    title: Assistant Professor, Optimization Techniques
+    where: B. P. Poddar Institute of Management and Technology (West Bengal University of Technology)
+    when: January – July 2017
 
 items:
   # ------------------------------------------------------------------ Foundations

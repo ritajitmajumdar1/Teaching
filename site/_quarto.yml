@@ -38,13 +38,15 @@ website:
       - href: setup.qmd
         text: Set up
     right:
-      - text: Ritajit Majumdar
+      - icon: person-circle
+        text: Ritajit Majumdar
         href: https://ritajitmajumdar1.github.io
+        aria-label: Ritajit Majumdar's main website
       - icon: github
         href: https://github.com/ritajitmajumdar1/Teaching
         aria-label: GitHub repository
   page-footer:
-    left: "© Ritajit Majumdar · Code under the MIT License · Please credit when you reuse the notes"
+    left: "© [Ritajit Majumdar](https://ritajitmajumdar1.github.io) · Code under the MIT License · Please credit when you reuse the notes"
     right:
       - text: Personal website
         href: https://ritajitmajumdar1.github.io
@@ -64,3 +66,6 @@ format:
     anchor-sections: true
     smooth-scroll: true
     link-external-newwindow: true
+    # Pages on ritajitmajumdar1.github.io (the main site, the Yonsei course) are part of
+    # the same website: open them in the same tab, without the external-link icon.
+    link-external-filter: '^(?:http:|https:)\/\/ritajitmajumdar1\.github\.io(?:\/|$)'
