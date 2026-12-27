@@ -1,0 +1,21 @@
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap');
+
+$primary: #7fb3e0;
+$link-color: #8fc1ea;
+$body-color: #e6e8eb;
+$body-bg: #14181d;
+$font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family: "Lora", Georgia, serif;
+$headings-font-weight: 600;
+$font-size-root: 17px;
+$navbar-bg: #14181d;
+$navbar-fg: #c9ced4;
+$navbar-hl: #8fc1ea;
+$footer-bg: #1b2027;
+$code-color: #8fc1ea;
+$code-block-bg: #1d232b;
+
+/*-- scss:rules --*/
+.navbar-brand .navbar-title { font-family: "Lora", Georgia, serif; font-weight: 600; color: #8fc1ea; }
+.navbar { border-bottom: 1px solid #2a313a; }

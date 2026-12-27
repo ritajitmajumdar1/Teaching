@@ -1,0 +1,18 @@
+# Environment for the notebook badged "Legacy · pre-1.0" (Introduction to Qiskit).
+#   conda env create -f envs/qiskit-legacy.yml && conda activate qc-teaching-legacy
+# Qiskit 0.45 is the last release with `execute`, `from qiskit import Aer` and
+# `qiskit.tools.jupyter`. Only the local-simulator cells can run: IBM Quantum Platform
+# Classic and the backends used in that notebook no longer exist.
+# (Checked that pip can resolve it on 27 Dec 2026; the notebook was not re-run with it.)
+name: qc-teaching-legacy
+channels: [conda-forge]
+dependencies:
+  - python=3.10
+  - pip
+  - jupyterlab
+  - pip:
+      - qiskit[visualization]==0.45.3
+      - qiskit-aer==0.13.3
+      - qiskit-ibm-runtime==0.17.0
+      - numpy<2
+      - matplotlib

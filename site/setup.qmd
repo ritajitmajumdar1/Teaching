@@ -1,0 +1,70 @@
+---
+title: Set up
+description: Choosing an environment for each notebook, connecting to IBM Quantum, and what the badges mean.
+---
+
+## Reading the badges
+
+Every notebook has a badge for the Qiskit version it was written and taught with:
+
+| Badge | Meaning | Environment |
+|---|---|---|
+| <span class="tb era-q2">Qiskit 2.x</span> | Written for Qiskit 2.x. Should run on current Qiskit; any known issues are listed at the top of the page. | [`envs/qiskit-current.yml`](https://github.com/ritajitmajumdar1/Teaching/blob/main/envs/qiskit-current.yml) |
+| <span class="tb era-q1">Qiskit 1.x</span> | Written for Qiskit 1.x. Most cells work on 2.x; the page lists what needs changing. | [`envs/qiskit-1x.yml`](https://github.com/ritajitmajumdar1/Teaching/blob/main/envs/qiskit-1x.yml) |
+| <span class="tb era-legacy">Legacy · pre-1.0</span> | Written before Qiskit 1.0. Kept for reference; it will not run on current Qiskit. | [`envs/qiskit-legacy.yml`](https://github.com/ritajitmajumdar1/Teaching/blob/main/envs/qiskit-legacy.yml) |
+
+The badge comes from evidence in each notebook: versions printed in its saved output, the
+APIs it uses, and when it was written. Each notebook page shows that evidence next to the
+badge. **The notebooks are not re-run automatically.** "Should run" means the code uses current
+APIs, not that it was tested on the latest release.
+
+Every notebook page shows the outputs saved when it was taught. You can read the whole thing
+without installing anything.
+
+## Run a notebook on your computer
+
+1. Install [Miniforge](https://github.com/conda-forge/miniforge) (or any conda).
+2. Get the repository:
+   ```bash
+   git clone https://github.com/ritajitmajumdar1/Teaching.git
+   cd Teaching
+   ```
+3. Create the environment that matches the notebook's badge, then start JupyterLab:
+   ```bash
+   conda env create -f envs/qiskit-current.yml   # or qiskit-1x.yml / qiskit-legacy.yml
+   conda activate qc-teaching                    # qc-teaching-1x / qc-teaching-legacy
+   jupyter lab
+   ```
+
+## Run it in the cloud
+
+Pages for Qiskit 1.x and 2.x notebooks have two more buttons:
+
+- **Open in Colab** opens that notebook in Google Colab. Install packages in the first cell, e.g.
+  `%pip install "qiskit[visualization]" qiskit-ibm-runtime qiskit-aer`.
+- **Launch on qBraid** clones the whole repository into qBraid Lab, which has Qiskit
+  environments ready to use.
+
+## Connect to IBM Quantum hardware
+
+Cells that use real hardware need an IBM Quantum Platform account
+([quantum.cloud.ibm.com](https://quantum.cloud.ibm.com)). Save your API key once:
+
+```python
+from qiskit_ibm_runtime import QiskitRuntimeService
+QiskitRuntimeService.save_account(
+    channel="ibm_quantum_platform",
+    token="<your API key>",
+    instance="<your instance CRN or name>",
+)
+```
+
+::: {.callout-warning}
+## Older notebooks use a retired channel
+Notebooks written before mid-2025 may call `QiskitRuntimeService(channel="ibm_quantum")`. That
+channel stopped working when IBM Quantum Platform Classic was retired on 1 July 2025. Replace
+it with `channel="ibm_quantum_platform"`, or call `QiskitRuntimeService()` after saving your
+account as shown above. Job IDs from the Classic platform cannot be retrieved any more.
+:::
+
+Every page links to the original `.ipynb`, unchanged, under **Download .ipynb**.

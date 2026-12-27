@@ -1,0 +1,35 @@
+---
+title: "Quantum computing: teaching materials"
+toc: false
+---
+
+::: {.hero-lead}
+Jupyter notebooks, handwritten lecture notes and video lectures that I have used in courses,
+faculty development programmes and workshops: from the maths of a single qubit to error
+mitigation on IBM Quantum hardware. Everyone is welcome to use them for self-study or
+teaching, with credit.
+:::
+
+## Start here
+
+New to the subject? Follow these steps in order.
+
+{{< include _gen/start-here.md >}}
+
+## Browse by topic
+
+{{< include _gen/topics.md >}}
+
+## Video lectures
+
+{{< include _gen/videos.md >}}
+
+## About these materials
+
+- **Notebooks are shown with the outputs saved when they were taught.** Nothing is re-run to build
+  this site, so hardware results and plots appear exactly as students saw them.
+- **Each notebook carries a Qiskit badge**: <span class="tb era-q2">Qiskit 2.x</span>
+  <span class="tb era-q1">Qiskit 1.x</span> <span class="tb era-legacy">Legacy · pre-1.0</span>.
+  See [Set up](setup.qmd) for what the badges mean and an environment for each.
+- **The [Courses & workshops](courses.qmd) page** lists where each item was used, including the
+  [CSI6727 course at Yonsei University](https://ritajitmajumdar1.github.io/csi6727-applied-qc/).

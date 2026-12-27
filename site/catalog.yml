@@ -1,0 +1,402 @@
+# ---------------------------------------------------------------------------
+# catalog.yml: the single source of truth for the teaching website.
+#
+# Add a notebook or a PDF: add an entry under `items:` and run
+#     python site/build.py && quarto render site
+# The notebooks and PDFs themselves stay where they are in the repo; build.py
+# copies them into the site and never modifies the originals.
+#
+# Fields per item
+#   slug        url-safe id, used for the page name
+#   file        path relative to the repo root
+#   kind        notebook | notes | slides | exercise
+#   title       page title
+#   description one or two sentences shown on cards and at the top of the page
+#   topics      list of topic ids (first one is the "home" topic)
+#   level       Beginner | Intermediate | Advanced (optional)
+#   era         q2 | q1 | legacy  (notebooks only; see setup.qmd "Reading the badges")
+#   evidence    why we think it is that Qiskit version (shown on the page)
+#   issues      known problems when running it today (shown as a warning)
+#   related     slugs of items to pair with it
+#   events      ids from `events:` where it was used
+#   authors     shown on the page when it is not only Ritajit
+#   thumb_output  which saved image output (0-based) to use as the card picture
+#   keep_heading  true if the notebook's first heading is NOT its title
+# ---------------------------------------------------------------------------
+
+site:
+  github_repo: ritajitmajumdar1/Teaching
+  branch: main
+
+topics:
+  - id: foundations
+    title: Foundations
+    blurb: Qubits, states and measurement, and the first quantum algorithms (Deutsch, QFT, phase estimation).
+  - id: qiskit
+    title: Programming with Qiskit
+    blurb: Circuits, the Sampler and Estimator primitives, and running on (fake and real) IBM Quantum hardware.
+  - id: compilation
+    title: Compilation & qubit selection
+    blurb: How the transpiler maps circuits to hardware, and how to choose good physical qubits.
+  - id: noise-mitigation
+    title: Noise & error mitigation
+    blurb: Where noise comes from, how to model it, and how to mitigate it (readout mitigation, ZNE, twirling, operator backpropagation).
+  - id: optimization
+    title: Optimization & QAOA
+    blurb: Mapping combinatorial problems to Hamiltonians and solving them with QAOA.
+  - id: channels-qec
+    title: Quantum channels & error correction
+    blurb: The maths of noisy quantum operations (Kraus, Stinespring, CPTP) and an introduction to quantum error-correcting codes.
+
+start_here:
+  - slug: bloch
+    why: The maths of a qubit, in handwritten notes.
+  - slug: qiskit-primitives-v2
+    why: Your first circuits with Sampler and Estimator.
+  - slug: noise-understanding
+    why: See what noise does to a real algorithm.
+  - slug: a-matrix-mem
+    why: Your first error-mitigation technique, from scratch.
+  - slug: qaoa-qopt
+    why: A complete application workflow, from problem to hardware.
+
+videos:
+  - title: A Mathematical Introduction to Quantum Computing
+    tag: Fundamentals
+    url: https://youtu.be/Ggpwu-rKZHU?t=126
+    topic: foundations
+  - title: "Quantum Entanglement: Superdense Coding, Teleportation and the CHSH Game"
+    tag: Entanglement
+    url: https://www.youtube.com/watch?v=MRZwcfoIchI
+    topic: foundations
+  - title: Grover's Algorithm
+    tag: Algorithms
+    url: https://www.youtube.com/watch?v=7tlitVI3-Ag&list=PLFxYlZrPtZWyjwBiDJqQWaZAKvnytTYZ2&index=18
+    topic: foundations
+  - title: Expectation Values, Readout Noise and Mitigation
+    tag: Error mitigation
+    url: https://youtu.be/THEwNHVMJx4?list=PLFxYlZrPtZWxfuRiXkb85tLyWEng5hmun&t=900
+    topic: noise-mitigation
+
+events:
+  - id: yonsei-2027
+    title: "CSI6727 Applied Quantum Computing: Near-Term Algorithms and Practical Skills"
+    where: Yonsei University (guest faculty)
+    when: January 2027
+    link: https://ritajitmajumdar1.github.io/csi6727-applied-qc/
+    link_text: Course website
+    note: The course has its own website. Its tutorial notebooks will be added here after the course.
+  - id: nptel
+    title: "NPTEL Code: Quantum Computing"
+    where: NPTEL, with IIT Madras
+    when: 2024 – present (2 offerings)
+    link: https://code.iitm.ac.in/quantum-computing-cohort-2
+    link_text: Course page
+  - id: aicte-dst
+    title: AICTE-DST Quantum Technology video lecture series and FDPs
+    where: MNIT Jaipur, IIT Kanpur, IIT Guwahati, IIT Roorkee and others
+    when: 2025 – present
+  - id: snbose-2025
+    title: Quantum Computing and Its Applications
+    where: S N Bose National Centre for Basic Sciences, Kolkata
+    when: January – May 2025 (full semester)
+  - id: ieee-cas
+    title: "Qiskit 102: Running and Optimizing on IBM Quantum Systems"
+    where: IEEE CAS session
+    when: January 2025
+  - id: fall-fest-2024
+    title: Qiskit Fall Fest 2024
+    where: IIT Kharagpur
+    when: October 2024
+  - id: st-thomas-fdp
+    title: St Thomas faculty development programme
+    when: May 2024
+  - id: fall-fest-2022
+    title: Qiskit Fall Fest, Kolkata chapter (co-organiser, with Debasmita Bhoumik)
+    where: Kolkata
+    when: 2022
+    link: https://www.youtube.com/watch?v=Ggpwu-rKZHU&list=PLAT2PCDU24NcdZYsUPxQ-WJZxqzbHVxHD
+    link_text: Tutorial videos
+  - id: challenge-2026
+    title: Summer 2026 coding challenge
+    when: 2026
+
+items:
+  # ------------------------------------------------------------------ Foundations
+  - slug: bloch
+    file: Hand_written_notes/Bloch sphere.pdf
+    kind: notes
+    title: Qubits, the Bloch sphere and density matrices
+    description: State vectors in Hilbert space, superposition, unitaries acting on states, outer products, density matrices and the Bloch-sphere picture.
+    topics: [foundations]
+    level: Beginner
+  - slug: deutsch
+    file: Hand_written_notes/Deutsch.pdf
+    kind: notes
+    title: "Introduction to quantum algorithms: Deutsch's algorithm"
+    description: Oracles, constant versus balanced functions, phase kickback, and Deutsch's algorithm worked through step by step.
+    topics: [foundations]
+    level: Beginner
+  - slug: qft
+    file: Hand_written_notes/Quantum fourier transform.pdf
+    kind: notes
+    title: Quantum Fourier transform
+    description: The QFT as a change of basis, its product form, and how that gives the circuit.
+    topics: [foundations]
+    level: Intermediate
+  - slug: qpe
+    file: Hand_written_notes/Quantum Phase Estimation.pdf
+    kind: notes
+    title: Quantum phase estimation
+    description: Estimating an eigenphase of a unitary with controlled-U powers and the inverse QFT.
+    topics: [foundations]
+    level: Intermediate
+    related: [qft]
+
+  # ------------------------------------------------------------ Programming with Qiskit
+  - slug: qiskit-primitives-v2
+    file: intro_to_qiskit_with_primitivesV2.ipynb
+    kind: notebook
+    title: Introduction to Qiskit 2.0 and Qiskit Runtime V2
+    description: Build circuits, sample with SamplerV2, compute expectation values by hand (Z, X and Y-type observables) and with EstimatorV2, then run on a fake backend.
+    topics: [qiskit]
+    level: Beginner
+    era: q2
+    evidence: Saved output prints Qiskit 2.0.0 and Qiskit Runtime 0.38.0.
+    related: [mnit-intro, legacy-intro]
+  - slug: mnit-intro
+    file: MNIT_intro_quantum.ipynb
+    kind: notebook
+    title: Basics of quantum computing with Qiskit (MNIT FDP)
+    description: A variant of the Qiskit 2.0 introduction prepared for MNIT Jaipur. It adds a closer look at expectation values on fake hardware.
+    topics: [qiskit]
+    level: Beginner
+    era: q2
+    evidence: Saved output prints Qiskit 2.0.0, Qiskit Runtime 0.38.0 and Qiskit Aer 0.17.0.
+    events: [aicte-dst]
+    related: [qiskit-primitives-v2]
+  - slug: qiskit-102
+    file: qiskit-102_IEEE_CAS.ipynb
+    kind: notebook
+    title: "Qiskit 102: Running and optimizing on IBM Quantum systems"
+    description: "Qiskit patterns end to end: Estimator, transpiling at different optimization levels, runtime options (measurement mitigation, twirling), and Sampler in batch mode on a 127-qubit device."
+    topics: [qiskit]
+    level: Intermediate
+    era: q1
+    evidence: Saved output prints Qiskit 1.2.2 and Qiskit Runtime 0.30.0.
+    issues:
+      - "A cell fetches an earlier hardware batch by job ID. Jobs run on IBM Quantum Platform Classic were not carried over after its July 2025 sunset, so that cell will fail. Re-run the batch instead."
+      - "A comment suggests `channel='ibm_quantum'`. That channel was retired; use `channel='ibm_quantum_platform'`."
+    events: [ieee-cas]
+  - slug: fall-fest-2024
+    file: Qiskit_fall_fest.ipynb
+    kind: notebook
+    title: Qiskit Fall Fest 2024 (IIT Kharagpur)
+    description: From qubits, gates and measurement to primitives, parameterized circuits, Grover and QFT templates, expectation values and hardware constraints.
+    topics: [qiskit]
+    level: Beginner
+    era: q1
+    evidence: Saved outputs show Qiskit 1.x deprecation warnings ("will be removed in Qiskit 2.0").
+    issues:
+      - "Uses `QiskitRuntimeService(channel='ibm_quantum', instance='ibm-q/open/main')`. That channel was retired with IBM Quantum Platform Classic in July 2025; use `channel='ibm_quantum_platform'` and your own instance."
+      - "Iterates over `CircuitInstruction` objects as tuples, which Qiskit 2.0 removed. Use `.operation`, `.qubits` and `.clbits` instead."
+      - "One cell's saved output is an `AerError` (unknown instruction)."
+    events: [fall-fest-2024]
+  - slug: st-thomas-fdp
+    file: St_Thomas_FDP.ipynb
+    kind: notebook
+    title: Primitives, QAOA and zero-noise extrapolation (St Thomas FDP)
+    description: Entangled states with Sampler and Estimator, Max-Cut with QAOA, transpiling to a fake backend, then zero-noise extrapolation done by hand (noise factors 1, 1.2, 1.4) and through runtime options.
+    topics: [qiskit, optimization, noise-mitigation]
+    level: Beginner
+    era: q1
+    evidence: Saved output prints Qiskit 1.0.2 and Qiskit Runtime 0.23.0.
+    keep_heading: true
+    issues:
+      - "Passes `backend=` to `SamplerV2`/`EstimatorV2`; current Qiskit Runtime uses `mode=`."
+      - "Uses the V1 fake backend `FakeKolkata`; switch to `FakeKolkataV2`."
+      - "The by-hand ZNE section needs the `prototype-zne` package (`import zne`)."
+    events: [st-thomas-fdp]
+    related: [zne-notes]
+  - slug: test-qiskit1
+    file: test_your_Qiskit1_knowledge.ipynb
+    kind: exercise
+    title: "Coding with Qiskit 1: test your knowledge"
+    description: "Seven short exercises: parameters, transpilation, observables, noiseless and noisy EstimatorV2 runs, and a step towards error mitigation. The cells are left for you to fill in."
+    topics: [qiskit]
+    level: Beginner
+    era: q1
+    evidence: The notebook asks for Qiskit 1.0 or later and Qiskit Runtime 0.28 or later.
+  - slug: legacy-intro
+    file: Introduction to Qiskit.ipynb
+    kind: notebook
+    title: Introduction to Qiskit (pre-1.0, legacy)
+    description: "The original introduction: first circuits, statevectors and Bloch spheres, initializing arbitrary states, a real-device run, and QSphere plots."
+    topics: [qiskit]
+    level: Beginner
+    era: legacy
+    evidence: Uses `execute`, `Aer` imported from `qiskit`, the V1 `Sampler`/`Options` and `qiskit.tools.jupyter` (all removed in Qiskit 1.0). Python 3.10 kernel.
+    superseded_by: qiskit-primitives-v2
+    issues:
+      - "Will not run on Qiskit 1.0 or later. The local-simulator cells run in the legacy environment (see Set up)."
+      - "The device run used IBM Quantum Platform Classic and backends (`ibmq_manila`, `ibmq_qasm_simulator`) that are no longer available."
+
+  # ------------------------------------------------------------ Compilation
+  - slug: transpilation
+    file: transpilation.ipynb
+    kind: notebook
+    title: Transpilation deep dive
+    description: Optimization levels and seeds on FakeTorino, layouts and VF2PostLayout, custom coupling maps, approximate synthesis, scheduling, plugins, and building your own PassManager (including Solovay–Kitaev).
+    topics: [compilation]
+    level: Advanced
+    era: q2
+    evidence: Imports `generate_preset_pass_manager` from top-level `qiskit` (Qiskit 1.3+); last updated January 2026.
+    keep_heading: true
+    thumb_output: 4
+    page_note: "This notebook starts directly with code and has no written introduction yet."
+    related: [qubit-selection]
+  - slug: qubit-selection
+    file: Hand_written_notes/Mapomatic.pdf
+    kind: notes
+    title: Qubit selection and layout (mapomatic)
+    description: "Which physical qubits should a circuit use? Virtual versus physical qubits, SWAP cost, and choosing a layout, following the measurement-mitigation demo."
+    topics: [compilation, noise-mitigation]
+    level: Intermediate
+    related: [a-matrix-mem, transpilation]
+
+  # ------------------------------------------------------------ Noise & mitigation
+  - slug: noise-understanding
+    file: understanding_noise_in_quantum_computing.ipynb
+    kind: notebook
+    title: Understanding the effects of noise in quantum computing
+    description: "VQE on a 6-qubit EfficientSU2 ansatz as a testbed: readout, depolarizing and thermal-relaxation noise, one at a time and combined, then hardware runs at resilience levels 0–2."
+    topics: [noise-mitigation]
+    level: Intermediate
+    era: q2
+    evidence: Last run in June 2026 with a Qiskit 2.x kernel; uses the function-style `efficient_su2`.
+    related: [noise-models, em-overview]
+  - slug: noise-models
+    file: building_noise_models.ipynb
+    kind: notebook
+    title: Building noise models with Qiskit Aer
+    description: Pauli X/Y/Z errors, depolarizing noise, Kraus operators, measurement error and thermal relaxation, put together into a full noise model and compared with one taken from a real backend.
+    topics: [noise-mitigation, channels-qec]
+    level: Intermediate
+    era: q2
+    evidence: Written in October 2025 with a Qiskit 2.x kernel.
+    issues:
+      - "Uses `QiskitRuntimeService(channel=\"ibm_quantum\")`, which was retired in July 2025. Use `channel=\"ibm_quantum_platform\"`."
+    related: [channels-slides]
+  - slug: a-matrix-mem
+    file: A_matrx_MEM.ipynb
+    kind: notebook
+    title: Measurement error mitigation with the A-matrix method
+    description: Build a backend with readout noise, see how counts and expectation values are biased, invert the calibration (A) matrix, then repeat on FakeKolkataV2 with calibration circuits.
+    topics: [noise-mitigation]
+    level: Beginner
+    era: q2
+    evidence: Written in June 2025 with Python 3.13; imports `generate_preset_pass_manager` from top-level `qiskit`.
+    related: [mem-notes, qubit-selection]
+  - slug: mem-notes
+    file: Hand_written_notes/MEASUREMENT ERROR MITIGATION.pdf
+    kind: notes
+    title: Measurement error mitigation
+    description: State-preparation and measurement (SPAM) errors, a model of readout noise, ideal versus noisy expectation values, and correcting with the calibration matrix.
+    topics: [noise-mitigation]
+    level: Beginner
+    related: [a-matrix-mem]
+  - slug: zne-notes
+    file: Hand_written_notes/ZERO NOISE EXTRAPOLATION.pdf
+    kind: notes
+    title: Zero-noise extrapolation (ZNE)
+    description: Amplifying noise by unitary folding (U → U U† U), a depolarizing-noise model of why it works, and extrapolating to zero noise.
+    topics: [noise-mitigation]
+    level: Intermediate
+    related: [st-thomas-fdp, em-overview]
+  - slug: em-overview
+    file: Hand_written_notes/Error_mitigation.pdf
+    kind: notes
+    title: "Quantum error mitigation: an overview"
+    description: Measurement mitigation and twirled readout, noise channels (depolarizing, T1/T2), Pauli twirling, dynamical decoupling, and ZNE with gate folding.
+    topics: [noise-mitigation]
+    level: Intermediate
+    related: [mem-notes, zne-notes, noise-understanding]
+  - slug: obp-notes
+    file: Hand_written_notes/operator_backpropagation.pdf
+    kind: notes
+    title: Operator backpropagation
+    description: Schrödinger versus Heisenberg picture, conjugating Paulis through Clifford gates, and backpropagating the observable to shorten the circuit you run.
+    topics: [noise-mitigation]
+    level: Advanced
+  - slug: samplomatic
+    file: introduction_to_samplomatic.ipynb
+    kind: notebook
+    title: Introduction to samplomatic
+    description: "The newest way to run circuits in Qiskit: boxes and twirling, post-selection against non-Markovian noise, and twirled readout error extinction (TREX), run with QuantumProgram and Executor on ibm_marrakesh."
+    topics: [noise-mitigation, qiskit]
+    level: Advanced
+    era: q2
+    evidence: The notebook asks for Qiskit 2.0+ and Qiskit IBM Runtime 0.45+; it uses `samplomatic` with `QuantumProgram`/`Executor`.
+    authors: Consolidated by Ritajit Majumdar from notebooks by the samplomatic developers
+  - slug: coding-challenge
+    file: Coding_challenge.pdf
+    kind: exercise
+    title: Coding challenge (Summer 2026)
+    description: Build a 20-qubit Hamiltonian-simulation circuit, Trotterize it with qiskit-addon-utils, pick a layout with NEAT on FakeTorino, then run ZNE on ibm_torino and report mitigated and raw values.
+    topics: [noise-mitigation, compilation]
+    level: Advanced
+    events: [challenge-2026]
+    related: [zne-notes, transpilation]
+
+  # ------------------------------------------------------------ Optimization
+  - slug: qaoa
+    file: qaoa_tutorial.ipynb
+    kind: notebook
+    title: Solving combinatorial optimization problems with QAOA
+    description: "Max-Cut on a 3×3 grid graph, following Qiskit patterns: cost Hamiltonian and QAOA circuit, reducing depth, transpiling with SWAPs and onto FakeKolkataV2, optimizing with EstimatorV2 (ideal and noisy), and sampling bitstrings."
+    topics: [optimization]
+    level: Intermediate
+    era: q1
+    evidence: Written in January 2025, before Qiskit 2.0 was released; uses only V2 primitives with `mode=`. Not yet re-run on Qiskit 2.x.
+    authors: Debasmita Bhoumik and Ritajit Majumdar
+    related: [qaoa-qopt]
+  - slug: qaoa-qopt
+    file: qaoa_tutorial_addon_qopt.ipynb
+    kind: notebook
+    title: QAOA with qiskit-addon-opt-mapper
+    description: The same Max-Cut workflow, with the graph-to-Hamiltonian step done by qiskit-addon-opt-mapper and a lower-depth circuit built from an edge colouring.
+    topics: [optimization]
+    level: Intermediate
+    era: q2
+    evidence: Written in November 2025 with a Qiskit 2.x kernel.
+    authors: Ritajit Majumdar and Debasmita Bhoumik
+    related: [qaoa, qopt-mapper]
+  - slug: qopt-mapper
+    file: qopt-mapper.ipynb
+    kind: notebook
+    title: Modelling optimization problems with qiskit-addon-opt-mapper
+    description: Write a warehouse storage-allocation problem (integer and binary variables) as an OptimizationProblem, convert it to a QUBO and a QAOA ansatz, then do the same for maximum independent set.
+    topics: [optimization]
+    level: Intermediate
+    era: q2
+    evidence: Written in November 2025 with a Qiskit 2.x kernel.
+    keep_heading: true
+    related: [qaoa-qopt]
+
+  # ------------------------------------------------------------ Channels & QEC
+  - slug: channels-slides
+    file: intro_to_quantum_channel.pdf
+    kind: slides
+    title: A brief introduction to quantum channels
+    description: Stinespring and Kraus representations, CPTP maps, and measurement as a channel (52 slides, mostly following Aram Harrow's course).
+    topics: [channels-qec]
+    level: Advanced
+    related: [noise-models]
+  - slug: qecc-notes
+    file: Hand_written_notes/intro_to_qecc.pdf
+    kind: notes
+    title: Introduction to quantum error correction
+    description: Stabilizers and the number of logical qubits, then the Hamming code with its generator and parity-check matrices (from the S N Bose course).
+    topics: [channels-qec]
+    level: Intermediate
+    events: [snbose-2025]

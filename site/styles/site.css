@@ -1,0 +1,182 @@
+/* Shared styles for cards, badges and note pages. Colours switch with Quarto's dark toggle. */
+:root, body.quarto-light {
+  --t-ink: #1a1a1a;
+  --t-ink-mid: #444;
+  --t-ink-light: #6b6b6b;
+  --t-accent: #1a5276;
+  --t-accent-light: #d6eaf8;
+  --t-rule: #dddddd;
+  --t-card: #ffffff;
+  --t-card-alt: #f4f7fa;
+  --t-shadow: 0 1px 2px rgba(26, 82, 118, .06), 0 4px 14px rgba(26, 82, 118, .08);
+  --t-q2-bg: #e3f3ea; --t-q2-fg: #17663f;
+  --t-q1-bg: #fdf1dc; --t-q1-fg: #8a5a00;
+  --t-leg-bg: #fbe5e2; --t-leg-fg: #a32b1f;
+  --t-kind-bg: #d6eaf8; --t-kind-fg: #1a5276;
+  --t-notes-bg: #ece6f7; --t-notes-fg: #4b3a8c;
+  --t-ex-bg: #e6f1f5; --t-ex-fg: #1d5f73;
+}
+body.quarto-dark {
+  --t-ink: #e6e8eb;
+  --t-ink-mid: #c9ced4;
+  --t-ink-light: #9aa3ad;
+  --t-accent: #8fc1ea;
+  --t-accent-light: #1f3346;
+  --t-rule: #2a313a;
+  --t-card: #1b2027;
+  --t-card-alt: #222831;
+  --t-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .25);
+  --t-q2-bg: #183a2a; --t-q2-fg: #8fdcb2;
+  --t-q1-bg: #3d3018; --t-q1-fg: #f0c674;
+  --t-leg-bg: #43211d; --t-leg-fg: #f3a197;
+  --t-kind-bg: #1f3346; --t-kind-fg: #a9d1f0;
+  --t-notes-bg: #2c2645; --t-notes-fg: #c7b8f2;
+  --t-ex-bg: #1c3640; --t-ex-fg: #9fd7e8;
+}
+
+/* ---------- card grid ---------- */
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.1rem;
+  margin: .75rem 0 2rem;
+}
+.tgrid.compact { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.tgrid.path { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+
+.tcard {
+  display: flex; flex-direction: column;
+  background: var(--t-card);
+  border: 1px solid var(--t-rule);
+  border-radius: 10px;
+  overflow: hidden;
+  color: var(--t-ink) !important;
+  text-decoration: none !important;
+  box-shadow: var(--t-shadow);
+  transition: transform .15s ease, border-color .15s ease;
+}
+.tcard:hover, .tcard:focus-visible { transform: translateY(-2px); border-color: var(--t-accent); }
+.tcard[hidden] { display: none; }
+
+.tcard-img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #fff;               /* thumbnails are pages/plots on white */
+  border-bottom: 1px solid var(--t-rule);
+  overflow: hidden;
+}
+.tcard-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+body.quarto-dark .tcard-img img { filter: brightness(.92); }
+.tgrid.compact .tcard-img { aspect-ratio: 2 / 1; }
+
+.tcard-body { padding: .8rem .95rem 1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.tcard-title { font-family: "Lora", Georgia, serif; font-weight: 600; font-size: 1.02rem; line-height: 1.3; }
+.tcard-desc { font-size: .88rem; line-height: 1.45; color: var(--t-ink-mid); }
+.tgrid.compact .tcard-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tcard-why { font-size: .9rem; font-weight: 600; color: var(--t-accent); }
+.tcard-used { margin-top: auto; padding-top: .35rem; font-size: .78rem; color: var(--t-ink-light); }
+.tgrid.path .tcard-desc { display: none; }
+
+.tcard-step {
+  position: absolute; top: .55rem; left: .55rem; z-index: 1;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--t-accent); color: #fff; font-weight: 600; font-size: .95rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+body.quarto-dark .tcard-step { color: #14181d; }
+
+.vcard .tcard-img { background: #000; }
+.vplay {
+  position: absolute; inset: 0; margin: auto; width: 3rem; height: 3rem; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(0,0,0,.6); color: #fff; font-size: 1.1rem;
+}
+
+/* ---------- badges ---------- */
+.tcard-badges { display: flex; flex-wrap: wrap; gap: .3rem; }
+.tb {
+  display: inline-block; padding: .08rem .5rem; border-radius: 999px;
+  font-size: .72rem; font-weight: 600; letter-spacing: .02em; line-height: 1.5; white-space: nowrap;
+  background: var(--t-card-alt); color: var(--t-ink-mid); border: 1px solid var(--t-rule);
+}
+.tb.kind-nb, .tb.kind-video, .tb.kind-slides { background: var(--t-kind-bg); color: var(--t-kind-fg); border-color: transparent; }
+.tb.kind-notes { background: var(--t-notes-bg); color: var(--t-notes-fg); border-color: transparent; }
+.tb.kind-ex { background: var(--t-ex-bg); color: var(--t-ex-fg); border-color: transparent; }
+.tb.era-q2 { background: var(--t-q2-bg); color: var(--t-q2-fg); border-color: transparent; }
+.tb.era-q1 { background: var(--t-q1-bg); color: var(--t-q1-fg); border-color: transparent; }
+.tb.era-legacy { background: var(--t-leg-bg); color: var(--t-leg-fg); border-color: transparent; }
+
+/* ---------- page header (badges + buttons) ---------- */
+.tmeta {
+  margin: 0 0 1.5rem; padding: .9rem 1rem;
+  border: 1px solid var(--t-rule); border-radius: 10px; background: var(--t-card-alt);
+  display: flex; flex-direction: column; gap: .4rem;
+}
+.tmeta-line { font-size: .9rem; color: var(--t-ink-mid); }
+.tmeta-line a.badge-help { white-space: nowrap; }
+.tbtns { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .35rem; }
+.tbtn {
+  display: inline-block; padding: .35rem .8rem; border-radius: 6px;
+  font-size: .86rem; font-weight: 600; text-decoration: none !important;
+  border: 1px solid var(--t-accent); color: var(--t-accent) !important; background: transparent;
+}
+.tbtn:hover { background: var(--t-accent-light); }
+.tbtn.primary { background: var(--t-accent); color: #fff !important; }
+body.quarto-dark .tbtn.primary { color: #14181d !important; }
+
+/* ---------- filters (All materials) ---------- */
+.filters { display: flex; flex-direction: column; gap: .5rem; margin: .5rem 0 1rem; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.filter-label { width: 4rem; font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--t-ink-light); }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip {
+  border: 1px solid var(--t-rule); background: var(--t-card); color: var(--t-ink-mid);
+  border-radius: 999px; padding: .2rem .7rem; font-size: .84rem; cursor: pointer;
+}
+.chip:hover { border-color: var(--t-accent); }
+.chip.active { background: var(--t-accent); border-color: var(--t-accent); color: #fff; }
+body.quarto-dark .chip.active { color: #14181d; }
+.filter-count { font-size: .85rem; color: var(--t-ink-light); }
+@media (max-width: 576px) { .filter-label { width: 100%; } }
+
+/* ---------- handwritten note pages ---------- */
+.note-hint { font-size: .9rem; color: var(--t-ink-light); }
+.note-pages p, .note-slides p { display: grid; gap: 1.2rem; }
+.note-pages p { grid-template-columns: 1fr; max-width: 900px; margin: 0 auto; }
+.note-slides p { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.note-pages img, .note-slides img {
+  width: 100%; height: auto; background: #fff;
+  border: 1px solid var(--t-rule); border-radius: 6px; box-shadow: var(--t-shadow);
+}
+.note-pages a.lightbox, .note-slides a.lightbox { display: block; }
+
+/* ---------- notebook pages ---------- */
+.cell-output pre, .cell-output-stdout pre { max-height: 32em; overflow: auto; }
+.cell-output-display img { max-width: 100%; height: auto; }
+body.quarto-dark .cell-output-display img { background: #fff; border-radius: 4px; }
+
+/* ---------- home ---------- */
+.hero-lead { font-size: 1.15rem; color: var(--t-ink-mid); max-width: 46rem; }
+.course-meta { color: var(--t-ink-light); font-size: .95rem; }
+
+/* ---------- small screens: nothing may push the page wider than the viewport ---------- */
+.navbar-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 991px) {
+  .navbar-brand-container { max-width: calc(100vw - 7rem); }
+  .navbar-brand { max-width: 100%; overflow: hidden; }
+}
+main.content { min-width: 0; overflow-wrap: anywhere; }
+main.content table { display: block; max-width: 100%; overflow-x: auto; }
+main.content mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+main.content img, main.content svg { max-width: 100%; height: auto; }
+main.content :not(pre) > code { white-space: normal; word-break: break-word; }
+main.content .cell-output-display { max-width: 100%; overflow-x: auto; }
+main.content div.sourceCode { max-width: 100%; overflow-x: auto; }
+main.content pre.code-overflow-wrap code, main.content pre.code-overflow-wrap { overflow-wrap: anywhere; }
+main.content mjx-container:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+
+/* ---------- footer: keep the copyright line on one line where there is room ---------- */
+@media (min-width: 768px) {
+  .nav-footer-left { flex: 1 0 auto; white-space: nowrap; }
+  .nav-footer-center { flex: 0 1 0; }
+}

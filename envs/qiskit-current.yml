@@ -1,0 +1,21 @@
+# Environment for the notebooks badged "Qiskit 2.x".
+#   conda env create -f envs/qiskit-current.yml && conda activate qc-teaching
+# Lower bounds only: you get the newest compatible releases.
+# (Checked that pip can resolve it on 27 Dec 2026; the notebooks were not re-run with it.)
+name: qc-teaching
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - pip
+  - jupyterlab
+  - pip:
+      - qiskit[visualization]>=2.1
+      - qiskit-aer
+      - qiskit-ibm-runtime>=0.45        # samplomatic notebook needs Executor/QuantumProgram
+      - samplomatic
+      - qiskit-addon-utils
+      - qiskit-addon-opt-mapper
+      - rustworkx
+      - networkx
+      - scipy
+      - matplotlib
