@@ -1,0 +1,66 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - files/
+    - assets/
+
+# Never run notebooks: show the outputs saved in them.
+# (Old-Qiskit notebooks and hardware results could not be reproduced anyway.)
+execute:
+  enabled: false
+
+website:
+  title: "Quantum Computing · Teaching Materials"
+  description: "Notebooks, handwritten notes and video lectures on quantum computing and Qiskit by Ritajit Majumdar."
+  site-url: https://ritajitmajumdar1.github.io/Teaching/
+  repo-url: https://github.com/ritajitmajumdar1/Teaching
+  favicon: assets/favicon.svg
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Topics
+        menu:
+          - href: topics/foundations.qmd
+          - href: topics/qiskit.qmd
+          - href: topics/compilation.qmd
+          - href: topics/noise-mitigation.qmd
+          - href: topics/optimization.qmd
+          - href: topics/channels-qec.qmd
+      - href: materials.qmd
+        text: All materials
+      - href: courses.qmd
+        text: Courses & workshops
+      - href: setup.qmd
+        text: Set up
+    right:
+      - text: Ritajit Majumdar
+        href: https://ritajitmajumdar1.github.io
+      - icon: github
+        href: https://github.com/ritajitmajumdar1/Teaching
+        aria-label: GitHub repository
+  page-footer:
+    left: "© Ritajit Majumdar · Code under the MIT License · Please credit when you reuse the notes"
+    right:
+      - text: Personal website
+        href: https://ritajitmajumdar1.github.io
+      - text: CSI6727 at Yonsei
+        href: https://ritajitmajumdar1.github.io/csi6727-applied-qc/
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/light.scss]
+      dark: [cosmo, styles/dark.scss]
+    css: styles/site.css
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-overflow: wrap
+    anchor-sections: true
+    smooth-scroll: true
+    link-external-newwindow: true

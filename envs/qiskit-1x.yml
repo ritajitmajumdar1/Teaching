@@ -1,0 +1,21 @@
+# Environment for the notebooks badged "Qiskit 1.x".
+#   conda env create -f envs/qiskit-1x.yml && conda activate qc-teaching-1x
+# Pinned to the versions printed by the Qiskit 102 notebook (Qiskit 1.2.2, Runtime 0.30.0).
+# The St Thomas FDP notebook was run with Qiskit 1.0.2 / Runtime 0.23.0; see its "Known issues".
+# (Checked that pip can resolve it on 27 Dec 2026; the notebooks were not re-run with it.)
+name: qc-teaching-1x
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - pip
+  - jupyterlab
+  - pip:
+      - qiskit[visualization]==1.2.2
+      - qiskit-aer==0.15.1
+      - qiskit-ibm-runtime==0.30.0
+      - numpy<2.2
+      - prototype-zne                   # `import zne` in the St Thomas FDP notebook
+      - rustworkx
+      - networkx
+      - scipy
+      - matplotlib
